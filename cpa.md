@@ -10,11 +10,11 @@ Create an application that displays student restaurants in Finland and their dai
 
 ## Minimum Requirements – Grade 1 (12/40)
 
-- Restaurants are listed in some way.
-- The user can select whether they want to view the daily or weekly menu of a restaurant, and the selected menu is displayed.
+- ~~Restaurants are listed in some way.~~
+- ~~The user can select whether they want to view the daily or weekly menu of a restaurant, and the selected menu is displayed.~~
 - The application is published on the users.metropolia.fi server or another publicly accessible server.
-- The source code is available on GitHub or a similar service.
-- Good Git practices are followed.
+- ~~The source code is available on GitHub or a similar service.~~
+- ~~Good Git practices are followed.~~
 
 ## Additional Requirements for Higher Grade
 
