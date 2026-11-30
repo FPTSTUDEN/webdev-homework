@@ -4,23 +4,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Restaurants</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="script.js"></script>
 </head>
 
 <body>
-  <h1>Restaurants</h1>
-  <table id="restaurant-list">
-    <tr>
-      <th>Name</th>
-      <th>Address</th>
-    </tr>
-    <!-- add restaurants here -->
+  <header class="page-header">
+    <h1>Restaurants</h1>
+    <div
+      id="filter-bar"
+      class="filter-bar"
+      role="region"
+      aria-label="Restaurant filters"
+    ></div>
+  </header>
+
+  <table class="restaurant-table">
+    <caption class="visually-hidden">List of restaurants</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Address</th>
+        <th scope="col">City</th>
+        <th scope="col">Provider</th>
+        <th scope="col" class="favorite-col">
+          <span class="visually-hidden">Favorite</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody id="restaurant-list">
+      <!-- rows rendered by script.js -->
+    </tbody>
   </table>
-  <!-- modal -->
-  <dialog>
-    <!-- add restaurant info here when restaurant is clicked -->
+
+  <dialog aria-labelledby="dialog-title">
+    <!-- contents rendered by dialog.js -->
   </dialog>
 </body>
 
