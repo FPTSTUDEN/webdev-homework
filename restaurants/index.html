@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurants</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+
+<body>
+  <header class="page-header">
+    <h1>Restaurants</h1>
+    <div
+      id="filter-bar"
+      class="filter-bar"
+      role="region"
+      aria-label="Restaurant filters"
+    ></div>
+    <p id="data-status" class="data-status" role="status" aria-live="polite" hidden></p>
+  </header>
+
+  <table class="restaurant-table">
+    <caption class="visually-hidden">List of restaurants</caption>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Address</th>
+        <th scope="col">City</th>
+        <th scope="col">Provider</th>
+        <th scope="col" class="favorite-col">
+          <span class="visually-hidden">Favorite</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody id="restaurant-list">
+      <tr>
+        <td class="table-message" colspan="5" role="status">Loading restaurants...</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <dialog aria-labelledby="dialog-title">
+    <!-- contents rendered by dialog.js -->
+  </dialog>
+</body>
+
+</html>
