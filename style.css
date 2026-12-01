@@ -1,8 +1,31 @@
+:root {
+  color-scheme: light;
+  --color-page: #f4f6f8;
+  --color-surface-muted: #e9edf3;
+  --color-text: #1f2937;
+  --color-border: #d1d8e2;
+  --color-highlight: #fff7cc;
+  --font-family: "Segoe UI", Arial, sans-serif;
+  --content-width: 72rem;
+  --page-gutter: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #f0f0f0;
-  font-family: sans-serif;
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  line-height: 1.5;
   margin: 0;
-  padding: 0;
+}
+
+.page-header,
+.restaurant-table {
+  margin-inline: auto;
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
 }
 
 table {
@@ -13,18 +36,18 @@ table {
 }
 
 th {
-  background-color: #f0f0f0;
-  border-bottom: 1px solid #ccc;
+  background-color: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
   font-weight: normal;
   padding: 0.5em 1em;
   text-align: left;
 }
 
 td {
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--color-border);
   padding: 0.5em 1em;
 }
 
 .highlight {
-  background-color: #ffffcc;
+  background-color: var(--color-highlight);
 }
