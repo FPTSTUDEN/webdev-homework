@@ -1,4 +1,4 @@
-name: Deploy assignment
+name: Deploy GitHub Pages
 
 on:
   push:
@@ -12,7 +12,6 @@ permissions:
 
 jobs:
   deploy:
-    if: startsWith(github.event.head_commit.message, 'assignment:')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -33,31 +32,38 @@ jobs:
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          assignment="$(printf '%s\n' "$COMMIT_MESSAGE" | head -n 1 | sed -E 's/^assignment:[[:space:]]*//')"
-          if [[ ! "$assignment" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-            echo "Commit subject must be 'assignment: <lowercase-name>' (letters, numbers, and hyphens only)." >&2
-            exit 1
+          subject="$(printf '%s\n' "$COMMIT_MESSAGE" | head -n 1)"
+          if [[ "$subject" == assignment:* ]]; then
+            assignment="$(printf '%s\n' "$subject" | sed -E 's/^assignment:[[:space:]]*//')"
+            if [[ ! "$assignment" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+              echo "Commit subject must be 'assignment: <lowercase-name>' (letters, numbers, and hyphens only)." >&2
+              exit 1
+            fi
+            echo "name=$assignment" >> "$GITHUB_OUTPUT"
           fi
-          echo "name=$assignment" >> "$GITHUB_OUTPUT"
 
       - name: Set up pnpm
+        if: steps.assignment.outputs.name != ''
         uses: pnpm/action-setup@v4
         with:
           version: 10
 
       - name: Set up Node.js
+        if: steps.assignment.outputs.name != ''
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: my-app/pnpm-lock.yaml
+          cache-dependency-path: old-hw-my-app/pnpm-lock.yaml
 
       - name: Install dependencies
-        working-directory: my-app
+        if: steps.assignment.outputs.name != ''
+        working-directory: old-hw-my-app
         run: pnpm install --frozen-lockfile
 
       - name: Build app
-        working-directory: my-app
+        if: steps.assignment.outputs.name != ''
+        working-directory: old-hw-my-app
         env:
           REPOSITORY_NAME: ${{ github.event.repository.name }}
           ASSIGNMENT: ${{ steps.assignment.outputs.name }}
@@ -69,16 +75,33 @@ jobs:
           ref: gh-pages
           path: published
 
-      - name: Add assignment build to Pages artifact
-        env:
-          ASSIGNMENT: ${{ steps.assignment.outputs.name }}
-          REPOSITORY_NAME: ${{ github.event.repository.name }}
+      - name: Add restaurant app to Pages artifact
         run: |
           rm -rf published/.git
+          mkdir -p published/restaurants/src
+          cp index.html style.css script.js published/restaurants/
+          cp -R src/. published/restaurants/src/
+
+      - name: Add assignment build to Pages artifact
+        if: steps.assignment.outputs.name != ''
+        env:
+          ASSIGNMENT: ${{ steps.assignment.outputs.name }}
+        run: |
           mkdir -p "published/$ASSIGNMENT"
-          cp -R my-app/dist/. "published/$ASSIGNMENT/"
-          printf '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Published assignments</title></head>\n<body><h1>Published assignments</h1><p><a href="/%s/%s/">%s</a></p></body>\n</html>\n' \
-            "$REPOSITORY_NAME" "$ASSIGNMENT" "$ASSIGNMENT" > published/index.html
+          cp -R old-hw-my-app/dist/. "published/$ASSIGNMENT/"
+
+      - name: Refresh Pages landing page
+        run: |
+          {
+            printf '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Published projects</title></head>\n<body><main><h1>Published projects</h1><ul>\n'
+            for site in published/*/; do
+              [[ -f "${site}index.html" ]] || continue
+              name="${site%/}"
+              name="${name##*/}"
+              printf '<li><a href="./%s/">%s</a></li>\n' "$name" "$name"
+            done
+            printf '</ul></main>\n</body>\n</html>\n'
+          } > published/index.html
 
       - name: Save published assignments
         uses: peaceiris/actions-gh-pages@v4
