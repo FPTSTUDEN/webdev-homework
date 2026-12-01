@@ -96,20 +96,37 @@ function createRestaurantRow(restaurant) {
   return row;
 }
 
+function renderTableMessage(message, role = "status") {
+  const cell = el("td", {
+    className: "table-message",
+    colSpan: 5,
+    textContent: message,
+  });
+  cell.setAttribute("role", role);
+  restaurantTable.replaceChildren(el("tr", {}, cell));
+}
+
 function renderRows() {
+  if (state.all.length === 0) {
+    renderTableMessage("No restaurants are currently available.");
+    return;
+  }
+
   const visible = applyFilters(state.all, state.filters, isFavorite);
   const sorted = [...visible].sort((a, b) => a.name.localeCompare(b.name));
 
   if (sorted.length === 0) {
-    restaurantTable.replaceChildren(
-      el("tr", {}, el("td", { colSpan: 5, textContent: "No restaurants match." })),
-    );
+    renderTableMessage("No restaurants match the selected filters.");
     return;
   }
   restaurantTable.replaceChildren(...sorted.map(createRestaurantRow));
 }
 
 // ---------- public API ----------
+
+export function showRestaurantError() {
+  renderTableMessage("Unable to load restaurants. Please reload to try again.", "alert");
+}
 
 export function initRestaurantList(restaurants) {
   state.all = [...restaurants].sort((a, b) => a.name.localeCompare(b.name));

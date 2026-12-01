@@ -32,9 +32,9 @@ export async function loadRestaurantData() {
     const response = await fetchJson(RESTAURANT_LIST_URL);
     const list = Array.isArray(response) ? response : response?.restaurants;
     if (!Array.isArray(list)) throw new Error("Invalid restaurant list response");
-    return list;
+    return { restaurants: list, isFallback: false };
   } catch (error) {
     console.warn("Could not load restaurants from API; using local data:", error);
-    return restaurants;
+    return { restaurants, isFallback: true };
   }
 }

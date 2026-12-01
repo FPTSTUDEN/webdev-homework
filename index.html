@@ -18,6 +18,7 @@
       role="region"
       aria-label="Restaurant filters"
     ></div>
+    <p id="data-status" class="data-status" role="status" aria-live="polite" hidden></p>
   </header>
 
   <table class="restaurant-table">
@@ -34,7 +35,9 @@
       </tr>
     </thead>
     <tbody id="restaurant-list">
-      <!-- rows rendered by script.js -->
+      <tr>
+        <td class="table-message" colspan="5" role="status">Loading restaurants...</td>
+      </tr>
     </tbody>
   </table>
 
