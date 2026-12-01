@@ -6,6 +6,8 @@
   --color-text: #1f2937;
   --color-border: #d1d8e2;
   --color-accent: #2563eb;
+  --color-row-alt: #fafbfc;
+  --color-row-hover: #eff6ff;
   --color-highlight: #fff7cc;
   --font-family: "Segoe UI", Arial, sans-serif;
   --content-width: 72rem;
@@ -84,23 +86,52 @@ body {
 }
 
 table {
-  border-collapse: collapse;
+  border-collapse: separate;
   border-spacing: 0;
   margin: 0;
   padding: 0;
 }
 
+.restaurant-table {
+  background-color: var(--color-surface);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgb(31 41 55 / 7%);
+  overflow: hidden;
+}
+
 th {
   background-color: var(--color-surface-muted);
   border-bottom: 1px solid var(--color-border);
-  font-weight: normal;
-  padding: 0.5em 1em;
+  font-weight: 600;
+  padding: 0.875rem 1rem;
   text-align: left;
 }
 
 td {
   border-bottom: 1px solid var(--color-border);
-  padding: 0.5em 1em;
+  padding: 0.875rem 1rem;
+}
+
+.restaurant-table tbody tr:nth-child(even) {
+  background-color: var(--color-row-alt);
+}
+
+.restaurant-table tbody tr.restaurant-row {
+  cursor: pointer;
+}
+
+.restaurant-table tbody tr.restaurant-row:hover {
+  background-color: var(--color-row-hover);
+}
+
+.restaurant-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.favorite-col,
+.favorite-cell {
+  text-align: center;
+  width: 3.5rem;
 }
 
 .highlight {
