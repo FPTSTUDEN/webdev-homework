@@ -49,6 +49,15 @@ body {
   width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
 }
 
+#restaurant-map {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  height: 420px;
+  margin: 0 auto 1.5rem;
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
+  z-index: 0;
+}
+
 .page-header {
   padding-block: 2rem 1.5rem;
 }
@@ -220,4 +229,24 @@ td {
 
 .highlight {
   background-color: var(--color-highlight);
+}
+
+@media (max-width: 600px) {
+  #restaurant-map {
+    height: 300px;
+  }
+
+  .filter-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .filter-bar select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .filter-bar label {
+    margin-left: 0;
+  }
 }

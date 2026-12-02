@@ -5,7 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Restaurants</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
   <link rel="stylesheet" href="style.css">
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    defer
+  ></script>
   <script type="module" src="script.js"></script>
 </head>
 
@@ -20,6 +28,12 @@
     ></div>
     <p id="data-status" class="data-status" role="status" aria-live="polite" hidden></p>
   </header>
+
+  <div
+    id="restaurant-map"
+    role="region"
+    aria-label="Map of restaurants"
+  ></div>
 
   <table class="restaurant-table">
     <caption class="visually-hidden">List of restaurants</caption>

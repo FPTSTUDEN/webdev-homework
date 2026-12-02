@@ -108,12 +108,14 @@ function renderTableMessage(message, role = "status") {
 
 function renderRows() {
   if (state.all.length === 0) {
+    state.onVisibleRestaurantsChange?.([]);
     renderTableMessage("No restaurants are currently available.");
     return;
   }
 
   const visible = applyFilters(state.all, state.filters, isFavorite);
   const sorted = [...visible].sort((a, b) => a.name.localeCompare(b.name));
+  state.onVisibleRestaurantsChange?.(sorted);
 
   if (sorted.length === 0) {
     renderTableMessage("No restaurants match the selected filters.");
@@ -128,8 +130,10 @@ export function showRestaurantError() {
   renderTableMessage("Unable to load restaurants. Please reload to try again.", "alert");
 }
 
-export function initRestaurantList(restaurants) {
+export function initRestaurantList(restaurants, onVisibleRestaurantsChange) {
   state.all = [...restaurants].sort((a, b) => a.name.localeCompare(b.name));
+
+  state.onVisibleRestaurantsChange = onVisibleRestaurantsChange;
   renderFilterBar();
   renderRows();
 
