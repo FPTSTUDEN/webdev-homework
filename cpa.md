@@ -12,7 +12,7 @@ Create an application that displays student restaurants in Finland and their dai
 
 - ~~Restaurants are listed in some way.~~
 - ~~The user can select whether they want to view the daily or weekly menu of a restaurant, and the selected menu is displayed.~~
-- The application is published on the users.metropolia.fi server or another publicly accessible server.
+- ~~The application is published on the users.metropolia.fi server or another publicly accessible server.~~
 - ~~The source code is available on GitHub or a similar service.~~
 - ~~Good Git practices are followed.~~
 
@@ -20,13 +20,13 @@ Create an application that displays student restaurants in Finland and their dai
 
 You do not need to implement everything on this list. The more advanced and well-implemented features you include, the higher the potential grade.
 
-- All minimum requirements are fulfilled.
+- ~~All minimum requirements are fulfilled.~~
 - User login and registration.
-- Users can select their favorite restaurant.
+- ~~Users can select their favorite restaurant.~~
 - Users can update their personal information.
 - Users can upload a profile picture.
-- Restaurants can be filtered, for example, by city, service provider, or other criteria.
-- Restaurants are listed clearly and logically.
+- ~~Restaurants can be filtered, for example, by city, service provider, or other criteria.~~
+- ~~Restaurants are listed clearly and logically.~~
 - Restaurants are displayed on a map.
 - The nearest restaurant is highlighted.
 - Additional features of your own choice.
